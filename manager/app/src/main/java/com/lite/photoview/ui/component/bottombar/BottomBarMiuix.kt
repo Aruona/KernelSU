@@ -24,6 +24,7 @@ import com.lite.photoview.R
 import com.lite.photoview.ui.LocalMainPagerState
 import com.lite.photoview.ui.component.FloatingBottomBar
 import com.lite.photoview.ui.component.FloatingBottomBarItem
+import com.lite.photoview.ui.theme.LocalEnableBlur
 import com.lite.photoview.ui.theme.LocalEnableFloatingBottomBar
 import top.yukonga.miuix.kmp.basic.Badge
 import top.yukonga.miuix.kmp.basic.BadgedBox
@@ -90,7 +91,7 @@ fun BottomBarMiuix(
             onSelected = { mainState.animateToPage(it) },
             backdrop = backdrop,
             tabsCount = items.size,
-            isBlurEnabled = isRuntimeShaderSupported(),
+            isBlurEnabled = LocalEnableBlur.current && isRuntimeShaderSupported(),
         ) { activateTab ->
             items.forEachIndexed { index, item ->
                 FloatingBottomBarItem(

@@ -83,6 +83,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import com.lite.photoview.R
+import com.lite.photoview.ui.component.liquid.LiquidCard
 import com.lite.photoview.data.model.Module
 import com.lite.photoview.data.model.ModuleUpdateInfo
 import com.lite.photoview.data.repository.isSoftRebootPreferred
@@ -112,7 +113,6 @@ import com.lite.photoview.ui.util.rememberTopBarOverlap
 import com.lite.photoview.ui.util.shouldShowSplitPane
 import com.lite.photoview.ui.util.verticalOnly
 import com.lite.photoview.ui.util.withContentPadding
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
@@ -248,6 +248,7 @@ fun ModulePagerMiuix(
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(
+            containerColor = Color.Transparent,
             modifier = searchStatus.searchPageModifier(),
             topBar = {
                 val overlap = rememberTopBarOverlap(listState, scrollBehavior, !uiState.magiskInstalled && modules.isNotEmpty())
@@ -735,7 +736,7 @@ fun ModuleItem(
     val maxLinesLimit = LocalModuleDescriptionMaxLines.current
     var expanded by rememberSaveable(module.id) { mutableStateOf(false) }
 
-    Card(
+    LiquidCard(
         modifier = Modifier
             .padding(horizontal = 12.dp)
             .padding(bottom = 12.dp),

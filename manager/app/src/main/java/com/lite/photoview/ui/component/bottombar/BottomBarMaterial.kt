@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Home
@@ -23,12 +24,17 @@ import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.lite.photoview.Natives
 import com.lite.photoview.R
 import com.lite.photoview.ui.LocalMainPagerState
+import com.lite.photoview.ui.component.liquid.LocalPerikaAppearance
+import com.lite.photoview.ui.component.liquid.liquidSurface
 
 @Composable
 fun BottomBarMaterial(navigationBadge: NavigationBadgeState) {
@@ -44,8 +50,11 @@ fun BottomBarMaterial(navigationBadge: NavigationBadgeState) {
         Triple(R.string.settings, Icons.Filled.Settings, Icons.Outlined.Settings)
     )
 
+    val glass = LocalPerikaAppearance.current
+    val surface = MaterialTheme.colorScheme.surfaceContainer
     ShortNavigationBar(
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = if (glass) Modifier.liquidSurface(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp), surface) else Modifier,
+        containerColor = if (glass) Color.Transparent else surface,
         windowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(
             WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
         )

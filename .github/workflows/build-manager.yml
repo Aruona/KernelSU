@@ -171,7 +171,7 @@ jobs:
 
       - name: Build with Gradle
         run: |
-          ./gradlew clean assembleRelease -PKSU_PACKAGE_NAME=com.lite.photoview -PKSU_NAME="Photo Viewer"
+          ./gradlew clean assembleRelease -PKSU_PACKAGE_NAME=com.lite.photoview -PKSU_NAME="Perika su"
 
       - name: Upload build artifact
         if: ${{ github.event_name == 'pull_request' || (github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')) || github.ref_type == 'tag' }}

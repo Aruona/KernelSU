@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.lite.photoview.R
+import com.lite.photoview.ui.component.liquid.LiquidCard
 import com.lite.photoview.ui.component.miuix.ScaleDialog
 import com.lite.photoview.ui.theme.AppSettings
 import com.lite.photoview.ui.theme.ColorMode
@@ -68,7 +69,6 @@ import com.lite.photoview.ui.util.overScrollTopAppBar
 import com.lite.photoview.ui.util.rememberBlurBackdrop
 import com.lite.photoview.ui.util.shouldShowSplitPane
 import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
@@ -106,6 +106,7 @@ fun ColorPaletteScreenMiuix(
     val wide = shouldShowSplitPane()
 
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             GlassTopAppBar(
                 backdrop = backdrop,
@@ -149,7 +150,7 @@ fun ColorPaletteScreenMiuix(
                     ThemeModePreviews(state, wide, actions.onSetThemeMode)
                 }
                 item(key = "themePreferences") {
-                    Card(
+                    LiquidCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
@@ -441,7 +442,7 @@ private fun ThemeModePreview(
     modifier: Modifier = Modifier,
 ) {
     val accent = colorScheme.primary
-    Card(
+    LiquidCard(
         modifier = modifier.selectable(
             selected = selected,
             interactionSource = null,
@@ -516,7 +517,7 @@ private fun ThemeModeIllustration(dark: Boolean, wide: Boolean, colors: Colors?,
 private fun ThemeSettingsGroup(@StringRes title: Int, content: @Composable ColumnScope.() -> Unit) {
     Column {
         SmallTitle(text = stringResource(title))
-        Card(
+        LiquidCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 12.dp, end = 12.dp, bottom = 6.dp),

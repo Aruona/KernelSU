@@ -14,6 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import com.lite.photoview.ui.component.liquid.LocalPerikaAppearance
+import com.lite.photoview.ui.component.liquid.liquidSurface
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -28,13 +30,15 @@ fun TonalCard(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable () -> Unit,
 ) {
+    val glass = LocalPerikaAppearance.current
+    val cardModifier = if (glass) modifier.liquidSurface(shape, containerColor) else modifier
     val colors = CardDefaults.cardColors(
-        containerColor = containerColor,
+        containerColor = if (glass) Color.Transparent else containerColor,
         contentColor = contentColor,
     )
     when {
         onLongClick != null -> Card(
-            modifier = modifier
+            modifier = cardModifier
                 .clip(shape)
                 .combinedClickable(
                     enabled = enabled,
@@ -49,7 +53,7 @@ fun TonalCard(
 
         onClick != null -> Card(
             onClick = onClick,
-            modifier = modifier,
+            modifier = cardModifier,
             enabled = enabled,
             colors = colors,
             shape = shape,
@@ -57,7 +61,7 @@ fun TonalCard(
         ) { content() }
 
         else -> Card(
-            modifier = modifier,
+            modifier = cardModifier,
             colors = colors,
             shape = shape,
         ) { content() }

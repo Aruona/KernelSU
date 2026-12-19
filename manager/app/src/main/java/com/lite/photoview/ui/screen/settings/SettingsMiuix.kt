@@ -11,12 +11,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.lite.photoview.R
+import com.lite.photoview.ui.component.liquid.LiquidCard
+import com.lite.photoview.ui.component.liquid.LiquidSwitchPreference
 import com.lite.photoview.ui.UiMode
 import com.lite.photoview.ui.component.KsuIsValid
 import com.lite.photoview.ui.component.bottombar.LocalRailCenterObstructionStart
@@ -31,14 +34,12 @@ import com.lite.photoview.ui.util.LocalPageBackdrop
 import com.lite.photoview.ui.util.overScrollTopAppBar
 import com.lite.photoview.ui.util.rememberBlurBackdrop
 import com.lite.photoview.ui.util.shouldShowSplitPane
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 /**
@@ -54,11 +55,14 @@ fun SettingPagerMiuix(
     val scrollBehavior = MiuixScrollBehavior()
     val enableBlur = LocalEnableBlur.current
     val backdrop = rememberBlurBackdrop(enableBlur)
+    val openBackground = LocalOpenBackgroundEditor.current
     val loadingDialog = rememberLoadingDialog()
     val showUninstallDialog = rememberSaveable { mutableStateOf(false) }
     val showSendLogDialog = rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
+
+        containerColor = Color.Transparent,
         topBar = {
             GlassTopAppBar(
                 expandable = !shouldShowSplitPane(),
@@ -88,19 +92,19 @@ fun SettingPagerMiuix(
                 overscrollEffect = null,
             ) {
                 item {
-                    Card(
+                    LiquidCard(
                         modifier = Modifier
                             .padding(top = 12.dp)
                             .fillMaxWidth(),
                     ) {
-                        SwitchPreference(
+                        LiquidSwitchPreference(
                             title = stringResource(id = R.string.settings_check_update),
                             summary = stringResource(id = R.string.settings_check_update_summary),
                             checked = uiState.checkUpdate,
                             onCheckedChange = actions.onSetCheckUpdate
                         )
                         KsuIsValid {
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_module_check_update),
                                 summary = stringResource(id = R.string.settings_check_update_summary),
                                 checked = uiState.checkModuleUpdate,
@@ -109,7 +113,7 @@ fun SettingPagerMiuix(
                         }
                     }
 
-                    Card(
+                    LiquidCard(
                         modifier = Modifier
                             .padding(top = 12.dp)
                             .fillMaxWidth(),
@@ -127,10 +131,15 @@ fun SettingPagerMiuix(
                             summary = stringResource(id = R.string.settings_theme_summary),
                             onClick = actions.onOpenTheme
                         )
+                        ArrowPreference(
+                            title = stringResource(R.string.background_title),
+                            summary = stringResource(R.string.background_summary),
+                            onClick = openBackground,
+                        )
                     }
 
                     KsuIsValid {
-                        Card(
+                        LiquidCard(
                             modifier = Modifier
                                 .padding(top = 12.dp)
                                 .fillMaxWidth(),
@@ -145,7 +154,7 @@ fun SettingPagerMiuix(
                     }
 
                     KsuIsValid {
-                        Card(
+                        LiquidCard(
                             modifier = Modifier
                                 .padding(top = 12.dp)
                                 .fillMaxWidth(),
@@ -178,7 +187,7 @@ fun SettingPagerMiuix(
                                 "forced" -> stringResource(id = R.string.feature_status_forced_summary)
                                 else -> stringResource(id = R.string.settings_kernel_umount_summary)
                             }
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_kernel_umount),
                                 summary = umountSummary,
                                 enabled = uiState.kernelUmountStatus == "supported",
@@ -192,7 +201,7 @@ fun SettingPagerMiuix(
                                 "forced" -> stringResource(id = R.string.feature_status_forced_summary)
                                 else -> stringResource(id = R.string.settings_selinux_hide_summary)
                             }
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_selinux_hide),
                                 summary = selinuxHideSummary,
                                 enabled = uiState.selinuxHideStatus == "supported",
@@ -206,7 +215,7 @@ fun SettingPagerMiuix(
                                 "forced" -> stringResource(id = R.string.feature_status_forced_summary)
                                 else -> stringResource(id = R.string.settings_sulog_summary)
                             }
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_sulog),
                                 summary = sulogSummary,
                                 enabled = uiState.sulogStatus == "supported",
@@ -220,7 +229,7 @@ fun SettingPagerMiuix(
                                 "forced" -> stringResource(id = R.string.feature_status_forced_summary)
                                 else -> stringResource(id = R.string.settings_adb_root_summary)
                             }
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_adb_root),
                                 summary = adbRootSummary,
                                 enabled = uiState.adbRootStatus == "supported",
@@ -234,14 +243,14 @@ fun SettingPagerMiuix(
                                 "forced" -> stringResource(id = R.string.feature_status_forced_summary)
                                 else -> stringResource(id = R.string.settings_shell_su_adb_only_summary)
                             }
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_shell_su_adb_only),
                                 summary = shellSuAdbOnlySummary,
                                 enabled = uiState.shellSuAdbOnlyStatus == "supported",
                                 checked = uiState.isShellSuAdbOnlyEnabled,
                                 onCheckedChange = actions.onSetShellSuAdbOnlyEnabled
                             )
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_soft_reboot),
                                 summary = stringResource(id = R.string.settings_soft_reboot_summary),
                                 enabled = !uiState.isLateLoadMode,
@@ -250,25 +259,25 @@ fun SettingPagerMiuix(
                             )
                         }
 
-                        Card(
+                        LiquidCard(
                             modifier = Modifier
                                 .padding(top = 12.dp)
                                 .fillMaxWidth(),
                         ) {
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_umount_modules_default),
                                 summary = stringResource(id = R.string.settings_umount_modules_default_summary),
                                 checked = uiState.isDefaultUmountModules,
                                 onCheckedChange = actions.onSetDefaultUmountModules
                             )
 
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.enable_web_debugging),
                                 summary = stringResource(id = R.string.enable_web_debugging_summary),
                                 checked = uiState.enableWebDebugging,
                                 onCheckedChange = actions.onSetEnableWebDebugging
                             )
-                            SwitchPreference(
+                            LiquidSwitchPreference(
                                 title = stringResource(id = R.string.settings_auto_jailbreak),
                                 summary = stringResource(id = R.string.settings_auto_jailbreak_summary),
                                 enabled = uiState.isLateLoadMode,
@@ -279,7 +288,7 @@ fun SettingPagerMiuix(
                     }
 
                     if (uiState.isLkmMode) {
-                        Card(
+                        LiquidCard(
                             modifier = Modifier
                                 .padding(top = 12.dp)
                                 .fillMaxWidth(),
@@ -297,7 +306,7 @@ fun SettingPagerMiuix(
                         }
                     }
 
-                    Card(
+                    LiquidCard(
                         modifier = Modifier
                             .padding(vertical = 12.dp)
                             .fillMaxWidth(),

@@ -72,6 +72,7 @@ fun SettingPagerMaterial(
     bottomInnerPadding: Dp,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+    val openBackground = LocalOpenBackgroundEditor.current
     val snackBarHost = remember { SnackbarHostState() }
     val showUninstallDialog = rememberSaveable { mutableStateOf(false) }
     var showBottomSheet by remember { mutableStateOf(false) }
@@ -148,6 +149,19 @@ fun SettingPagerMaterial(
                         )
                     }
                 }
+            )
+
+            SegmentedColumn(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
+                content = listOf({
+                    SegmentedListItem(
+                        onClick = openBackground,
+                        headlineContent = { Text(stringResource(R.string.background_title)) },
+                        supportingContent = { Text(stringResource(R.string.background_summary)) },
+                        leadingContent = { Icon(Icons.Filled.Palette, null) },
+                        trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                    )
+                }),
             )
 
             val profileTemplate = stringResource(id = R.string.settings_profile_template)

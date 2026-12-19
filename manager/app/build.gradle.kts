@@ -24,7 +24,7 @@ val managerVersionName = rootProject.extra["managerVersionName"] as String
 
 val isPrBuild = project.findProperty("IS_PR_BUILD")?.toString()?.toBoolean() ?: false
 val defaultManagerPackageName = "com.lite.photoview"
-val defaultManagerName = "Photo Viewer"
+val defaultManagerName = "Perika su"
 val managerPackageName = project.findProperty("KSU_PACKAGE_NAME")?.toString() ?: defaultManagerPackageName
 val managerName = project.findProperty("KSU_NAME")?.toString() ?: defaultManagerName
 
@@ -184,7 +184,7 @@ androidComponents {
 
 base {
     archivesName.set(
-        "PhotoViewer_${managerVersionName}_${managerVersionCode}"
+        "Perika_su_${managerVersionName}_${managerVersionCode}"
     )
 }
 

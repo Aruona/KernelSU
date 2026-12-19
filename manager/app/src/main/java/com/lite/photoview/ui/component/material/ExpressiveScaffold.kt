@@ -12,6 +12,7 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.lite.photoview.ui.component.liquid.LocalPerikaAppearance
 
 @Composable
 fun ExpressiveScaffold(
@@ -33,7 +34,7 @@ fun ExpressiveScaffold(
         snackbarHost = snackbarHost,
         floatingActionButton = floatingActionButton,
         floatingActionButtonPosition = floatingActionButtonPosition,
-        containerColor = containerColor,
+        containerColor = if (LocalPerikaAppearance.current) Color.Transparent else containerColor,
         contentColor = contentColor,
         contentWindowInsets = contentWindowInsets,
         content = content,
@@ -45,6 +46,6 @@ fun expressiveTopAppBarColors(
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     scrolledContainerColor: Color = containerColor,
 ): TopAppBarColors = TopAppBarDefaults.topAppBarColors(
-    containerColor = containerColor,
-    scrolledContainerColor = scrolledContainerColor,
+    containerColor = if (LocalPerikaAppearance.current) containerColor.copy(alpha = 0.60f) else containerColor,
+    scrolledContainerColor = if (LocalPerikaAppearance.current) scrolledContainerColor.copy(alpha = 0.86f) else scrolledContainerColor,
 )

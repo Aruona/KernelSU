@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.round
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.launch
 import com.lite.photoview.ui.component.rememberControlledTextFieldState
+import com.lite.photoview.ui.component.liquid.LocalPerikaAppearance
 import kotlin.math.roundToInt
 
 val LocalListItemShapes = compositionLocalOf<ListItemShapes?> { null }
@@ -82,11 +83,15 @@ private const val SegmentedSpringDamping = 0.9f
 annotation class SegmentedColumnDsl
 
 @Composable
-private fun defaultSegmentedColors(): ListItemColors = ListItemDefaults.segmentedColors(
-    containerColor = colorScheme.surfaceBright,
-    disabledContainerColor = colorScheme.surfaceBright,
-    supportingContentColor = colorScheme.onSurfaceVariant
-)
+private fun defaultSegmentedColors(): ListItemColors {
+    val surface = colorScheme.surfaceBright
+    val tint = if (LocalPerikaAppearance.current) surface.copy(alpha = 0.80f) else surface
+    return ListItemDefaults.segmentedColors(
+        containerColor = tint,
+        disabledContainerColor = tint,
+        supportingContentColor = colorScheme.onSurfaceVariant,
+    )
+}
 
 @Composable
 private fun defaultSingleSegmentedShape(index: Int, count: Int): ListItemShapes {

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lite.photoview.R
+import com.lite.photoview.ui.component.liquid.LiquidCard
 import com.lite.photoview.data.model.AppInfo
 import com.lite.photoview.ui.component.AppIconImage
 import com.lite.photoview.ui.component.ScrollToTopOnChange
@@ -70,7 +71,6 @@ import com.lite.photoview.ui.util.verticalOnly
 import com.lite.photoview.ui.util.withContentPadding
 import com.lite.photoview.ui.viewmodel.AppSortType
 import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
@@ -108,6 +108,7 @@ fun SuperUserPagerMiuix(
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(
+            containerColor = Color.Transparent,
             modifier = searchStatus.searchPageModifier(),
             topBar = {
                 val overlap = rememberTopBarOverlap(lazyListState, scrollBehavior)
@@ -402,7 +403,7 @@ private fun SimpleAppItem(
                 .clip(RoundedCornerShape(16.dp))
                 .background(if (matched) colorScheme.primary else colorScheme.primaryContainer)
         )
-        Card(
+        LiquidCard(
             modifier = Modifier
                 .padding(start = 6.dp, end = 12.dp, bottom = 6.dp)
         ) {
@@ -447,7 +448,7 @@ private fun GroupItem(
             if (userId != 0) add(StatusMeta("USER $userId", bg, fg))
         }
     }
-    Card(
+    LiquidCard(
         modifier = Modifier
             .padding(horizontal = 12.dp)
             .padding(bottom = 12.dp),

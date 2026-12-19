@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import com.lite.photoview.KernelVersion
 import com.lite.photoview.Natives
 import com.lite.photoview.R
+import com.lite.photoview.ui.component.liquid.LiquidCard
 import com.lite.photoview.ui.component.WarningLevel
 import com.lite.photoview.ui.component.bottombar.LocalRailCenterObstructionStart
 import com.lite.photoview.ui.component.bottombar.LocalRailTitleAlpha
@@ -63,7 +64,6 @@ import com.lite.photoview.ui.util.shouldShowSplitPane
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.BasicComponentDefaults
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
@@ -102,6 +102,7 @@ fun HomePagerMiuix(
     val enableBlur = LocalEnableBlur.current
     val backdrop = rememberBlurBackdrop(enableBlur)
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             TopBar(
                 scrollBehavior = scrollBehavior,
@@ -274,7 +275,7 @@ private fun StatusCard(
                         .height(IntrinsicSize.Min),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Card(
+                    LiquidCard(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.defaultColors(
                             color = when {
@@ -376,7 +377,7 @@ private fun StatusCard(
 
             state.kernelVersion.isGKI() -> {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Card(
+                    LiquidCard(
                         modifier = Modifier.weight(1f),
                         onClick = {
                             if (!state.isLateLoadMode) {
@@ -412,7 +413,7 @@ private fun StatusCard(
             }
 
             else -> {
-                Card(
+                LiquidCard(
                     colors = if (isDynamicColor) {
                         CardDefaults.defaultColors(colorScheme.errorContainer, colorScheme.onErrorContainer)
                     } else {
@@ -453,7 +454,7 @@ private fun SupportLinks(
 ) {
     val learnMoreUrl = stringResource(R.string.home_learn_kernelsu_url)
 
-    Card(modifier = modifier) {
+    LiquidCard(modifier = modifier) {
         ArrowPreference(
             title = stringResource(R.string.home_support_title),
             summary = stringResource(R.string.home_support_content),
@@ -544,7 +545,7 @@ private fun InfoCard(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Card(modifier = Modifier.fillMaxWidth()) {
+        LiquidCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 InfoText(
                     icon = MiuixIcons.Symbol.Tags.toImageVector(weight = SymbolWeights.Medium),
@@ -569,7 +570,7 @@ private fun InfoCard(
                 )
             }
         }
-        Card(modifier = Modifier.fillMaxWidth()) {
+        LiquidCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 InfoText(
                     icon = MiuixIcons.Symbol.Security2.toImageVector(weight = SymbolWeights.Medium),

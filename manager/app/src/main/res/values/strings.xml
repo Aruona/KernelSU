@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Photo Viewer</string>
+    <string name="app_name">Perika su</string>
     <string name="home">Home</string>
     <string name="home_not_installed">Not installed</string>
     <string name="home_click_to_install">Tap to install</string>
@@ -377,4 +377,15 @@
     <string name="script_param_below_min">Must be at least %d</string>
     <string name="script_param_above_max">Must be at most %d</string>
     <string name="script_param_invalid">Invalid value</string>
+    <string name="background_title">Background image</string>
+    <string name="background_summary">Choose, crop, and adjust an image for the app background</string>
+    <string name="background_crop_hint">Drag to position the image. Pinch or use the zoom slider to crop.</string>
+    <string name="background_choose">Choose image</string>
+    <string name="background_apply">Apply</string>
+    <string name="background_reset">Restore default</string>
+    <string name="background_zoom">Crop zoom</string>
+    <string name="background_brightness">Brightness</string>
+    <string name="background_percent">%1$d%%</string>
+    <string name="background_load_error">Could not open this image.</string>
+    <string name="background_save_error">Could not save the background.</string>
 </resources>

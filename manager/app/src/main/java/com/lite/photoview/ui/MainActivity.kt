@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.layout.layout
@@ -77,6 +78,8 @@ import com.lite.photoview.ui.component.bottombar.rememberMaterialNavigationRailS
 import com.lite.photoview.ui.component.bottombar.rememberMiuixNavigationRailState
 import com.lite.photoview.ui.component.bottombar.useNavigationRail
 import com.lite.photoview.ui.component.dialog.GlassModalFocusHost
+import com.lite.photoview.ui.component.liquid.LocalBackgroundBackdrop
+import com.lite.photoview.ui.component.liquid.rememberCombinedBackdrop
 import com.lite.photoview.ui.component.miuix.GlassMenuHost
 import com.lite.photoview.ui.component.miuix.GlassSearchRoute
 import com.lite.photoview.ui.navigation3.IntentDispatcher
@@ -100,7 +103,7 @@ import com.lite.photoview.ui.screen.sulog.SulogScreen
 import com.lite.photoview.ui.screen.superuser.SuperUserPager
 import com.lite.photoview.ui.screen.template.AppProfileTemplateScreen
 import com.lite.photoview.ui.screen.templateeditor.TemplateEditorScreen
-import com.lite.photoview.ui.theme.KernelSUTheme
+import com.lite.photoview.ui.theme.PerikaTheme
 import com.lite.photoview.ui.theme.LocalColorMode
 import com.lite.photoview.ui.theme.LocalEnableBlur
 import com.lite.photoview.ui.theme.LocalEnableFloatingBottomBar
@@ -111,6 +114,7 @@ import com.lite.photoview.ui.util.getSuperuserCount
 import com.lite.photoview.ui.util.install
 import com.lite.photoview.ui.util.rememberBlurBackdrop
 import com.lite.photoview.ui.util.rememberContentReady
+import com.lite.photoview.ui.viewmodel.BackgroundViewModel
 import com.lite.photoview.ui.viewmodel.MainActivityViewModel
 import com.lite.photoview.ui.viewmodel.MainPagerConfig
 import com.lite.photoview.ui.viewmodel.ModuleViewModel
@@ -202,7 +206,7 @@ class MainActivity : ComponentActivity() {
                 LocalModuleDescriptionMaxLines provides uiState.moduleDescriptionMaxLines,
                 LocalUiMode provides uiMode,
             ) {
-                KernelSUTheme(appSettings = appSettings, uiMode = uiMode) {
+                PerikaTheme(appSettings, uiMode, viewModel<BackgroundViewModel>()) {
                     val swipeDismiss = if (uiState.enableSwipeDismiss) {
                         if (LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) {
                             NavSwipeDirection.RightToLeft
@@ -301,15 +305,15 @@ class MainActivity : ComponentActivity() {
 
                     when (uiMode) {
                         UiMode.Material -> androidx.compose.material3.Scaffold(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                            containerColor = Color.Transparent
                         ) {
                             IntentDispatcher(intentChannel = intentChannel)
                             navDisplay()
                         }
 
                         UiMode.Miuix -> {
-                            val pageBackdrop = rememberBlurBackdrop(uiState.enableBlur)
-                            Scaffold {
+                            val pageBackdrop = rememberBlurBackdrop(LocalEnableBlur.current)
+                            Scaffold(containerColor = Color.Transparent) {
                                 CompositionLocalProvider(LocalPageBackdrop provides pageBackdrop) {
                                     GlassModalFocusHost(activeDestination = navigator.current()) {
                                         IntentDispatcher(intentChannel = intentChannel)
@@ -434,7 +438,9 @@ fun MainScreen(
     }
     val blurBackdrop = rememberBlurBackdrop(uiMode == UiMode.Miuix && enableBlur && !useNavigationRail && !enableFloatingBottomBar)
 
-    val backdrop = rememberLayerBackdrop(backgroundColor = surfaceColor)
+    val wallpaperBackdrop = LocalBackgroundBackdrop.current
+    val pagerBackdrop = rememberLayerBackdrop(backgroundColor = if (wallpaperBackdrop == null) surfaceColor else Color.Transparent)
+    val backdrop = if (wallpaperBackdrop != null) rememberCombinedBackdrop(wallpaperBackdrop, pagerBackdrop) else pagerBackdrop
 
     val settledPage = mainPagerState.pagerState.settledPage
     LaunchedEffect(settledPage) {
@@ -467,7 +473,7 @@ fun MainScreen(
                             mode = pagerMode,
                             enabled = isFullFeatured,
                         )
-                        .then(if (enableFloatingBottomBar && isRuntimeShaderSupported()) Modifier.layerBackdrop(backdrop) else Modifier),
+                        .then(if (enableFloatingBottomBar && enableBlur && isRuntimeShaderSupported()) Modifier.layerBackdrop(pagerBackdrop) else Modifier),
                     state = mainPagerState.pagerState,
                     beyondViewportPageCount = if (contentReady) 3 else 0,
                     overscrollEffect = null,
@@ -502,7 +508,7 @@ fun MainScreen(
 
             when (uiMode) {
                 UiMode.Material -> androidx.compose.material3.Scaffold(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    containerColor = Color.Transparent
                 ) {
                     Row {
                         if (materialRailState != null) {
@@ -518,7 +524,7 @@ fun MainScreen(
                     }
                 }
 
-                UiMode.Miuix -> Scaffold(popupHost = {}) { _ ->
+                UiMode.Miuix -> Scaffold(containerColor = Color.Transparent, popupHost = {}) { _ ->
                     if (glassRailState != null) {
                         NavigationRailMiuix(navigationBadge, glassRailState) { pagerContent(navBarBottomPadding) }
                     } else {
@@ -543,12 +549,12 @@ fun MainScreen(
             when (uiMode) {
                 UiMode.Material -> androidx.compose.material3.Scaffold(
                     bottomBar = bottomBar,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    containerColor = Color.Transparent
                 ) { innerPadding ->
                     pagerContent(innerPadding.calculateBottomPadding())
                 }
 
-                UiMode.Miuix -> Scaffold(bottomBar = bottomBar, popupHost = {}) { innerPadding ->
+                UiMode.Miuix -> Scaffold(bottomBar = bottomBar, containerColor = Color.Transparent, popupHost = {}) { innerPadding ->
                     pagerContent(innerPadding.calculateBottomPadding())
                 }
             }
