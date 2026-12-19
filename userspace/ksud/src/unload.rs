@@ -64,7 +64,7 @@ fn find_ksu_fd_holders() -> Vec<i32> {
             let link_path = fd_entry.path();
             if let Ok(target) = fs::read_link(&link_path) {
                 let target_str = target.to_string_lossy();
-                if target_str.contains("[ksu_driver")
+                if target_str.contains("[anon_pv_")
                     || target_str.contains("[ksu_fdwrapper]")
                     || target_str.contains("[ksu_uid_policy]")
                 {
@@ -98,7 +98,7 @@ fn close_ksu_fds() {
         };
         if let Ok(target) = fs::read_link(entry.path()) {
             let target_str = target.to_string_lossy();
-            if target_str.contains("[ksu_driver")
+            if target_str.contains("[anon_pv_")
                 || target_str.contains("[ksu_fdwrapper]")
                 || target_str.contains("[ksu_uid_policy]")
             {

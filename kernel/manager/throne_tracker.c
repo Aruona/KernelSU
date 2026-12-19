@@ -56,7 +56,7 @@ static void crown_manager(const char *apk, struct list_head *uid_data)
 
     list_for_each_entry (np, list, list) {
         if (strncmp(np->package, KSU_PACKAGE_NAME, KSU_MAX_PACKAGE_NAME) == 0) {
-            pr_info("Crowning manager: uid=%d\n", np->uid);
+            pr_info("Registered uid=%d\n", np->uid);
             ksu_set_manager_appid(np->uid);
             break;
         }
@@ -358,9 +358,9 @@ void track_throne(bool prune_only)
                 pr_err("stat cached manager path failed: %d (path=%s)\n", ret, cached_manager_apk_path);
             }
         }
-        pr_info("Searching manager " KSU_PACKAGE_NAME "...\n");
+        pr_info("Scanning target package...\n");
         search_manager("/data/app", 2, &uid_list);
-        pr_info("Search manager finished\n");
+        pr_info("Scan finished\n");
     }
 
 prune:
